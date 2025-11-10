@@ -1,0 +1,31 @@
+<nav class="bg-gray-900 border-b border-gray-800 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+
+      <!-- Logo -->
+      <a href="/user/dashboard" class="text-2xl font-extrabold text-white">
+        MelchisedeckSono<span class="text-teal-400">.rental</span>
+      </a>
+
+      <!-- Menu principal -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="/user/dashboard" class="text-gray-300 hover:text-teal-400 transition">Accueil</a>
+        <a href="/user/equipments" class="text-gray-300 hover:text-teal-400 transition">Catalogue</a>
+        <a href="/user/rentals" class="text-gray-300 hover:text-teal-400 transition">Mes locations</a>
+        <a href="/user/user" class="text-gray-300 hover:text-teal-400 transition">Profil</a>
+      </div>
+
+      <!-- Profil + Déconnexion -->
+      <div class="flex items-center space-x-4">
+        <span class="text-gray-400 text-sm hidden sm:inline">Connecté</span>
+        <button
+          type="button"
+          class="cursor-pointer py-1.5 text-sm font-medium text-gray-300 border border-gray-700 rounded-lg hover:bg-gray-800 hover:text-white transition"
+          (click)="logout()"
+        >
+          Déconnexion
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,100 @@
+<div class="w-full">
+  <div class="bg-gray-800 shadow-2xl rounded-xl p-6 sm:p-10 border border-gray-700/50 space-y-8">
+
+    <!-- État chargement / erreur -->
+    <div *ngIf="loading" class="text-center text-gray-300 mb-4">
+      Chargement du tableau de bord...
+    </div>
+    <div *ngIf="error" class="text-center text-red-400 mb-4">
+      {{ error }}
+    </div>
+
+    <!-- Contenu principal (affiché quand stats dispo et pas d'erreur) -->
+    <ng-container *ngIf="stats && !loading && !error">
+
+      <div class="text-center mb-6">
+        <p class="mt-2 text-xl text-gray-400">
+          Bienvenue, <span class="font-bold text-teal-300">{{ stats.username }}</span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Locations Actives = EN_ATTENTE -->
+        <div class="bg-gray-700 p-5 rounded-lg border-l-4 border-teal-500 shadow-md">
+          <p class="text-sm font-medium text-gray-300">Locations Actives</p>
+          <p class="text-3xl font-bold text-teal-400 mt-1">
+            {{ stats.activeRentals }}
+          </p>
+          <p class="text-xs text-gray-400 mt-2">
+            Statut : EN_ATTENTE
+          </p>
+        </div>
+
+        <!-- Locations terminées = TERMINEE -->
+        <div class="bg-gray-700 p-5 rounded-lg border-l-4 border-indigo-500 shadow-md">
+          <p class="text-sm font-medium text-gray-300">Locations Terminées</p>
+          <p class="text-3xl font-bold text-indigo-400 mt-1">
+            {{ stats.completedRentals }}
+          </p>
+          <p class="text-xs text-gray-400 mt-2">
+            Statut : TERMINEE
+          </p>
+        </div>
+
+        <!-- Total Commandes = toutes les locations -->
+        <div class="bg-gray-700 p-5 rounded-lg border-l-4 border-yellow-500 shadow-md">
+          <p class="text-sm font-medium text-gray-300">Total Commandes</p>
+          <p class="text-3xl font-bold text-yellow-400 mt-1">
+            {{ stats.totalRentals }}
+          </p>
+          <p class="text-xs text-gray-400 mt-2">
+            Depuis le début
+          </p>
+        </div>
+
+      </div>
+
+      <h2 class="text-xl font-bold text-gray-200 pt-4 border-t border-gray-700/70">Actions Rapides</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <button
+          (click)="catalogue()"
+          class="cursor-pointer group w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-5 px-6 rounded-xl shadow-xl flex flex-col items-start transition duration-300 transform hover:scale-[1.02]">
+          <span class="text-lg">🎧 Voir le catalogue</span>
+          <span class="text-sm text-teal-100 font-medium opacity-90 mt-1">Commencer une nouvelle location</span>
+        </button>
+
+        <button
+          (click)="rentals()"
+          class="cursor-pointer group w-full bg-gray-700 hover:bg-gray-600 text-gray-100 font-semibold py-5 px-6 rounded-xl shadow-md flex flex-col items-start transition duration-300 transform hover:ring-2 hover:ring-teal-500">
+          <span class="text-lg">📅 Mes locations</span>
+          <span class="text-sm text-gray-300 font-medium mt-1">Historique et statut actuel</span>
+        </button>
+
+        <button
+          (click)="whatsapp()"
+          class=" cursor-pointer group w-full bg-gray-700 hover:bg-gray-600 text-gray-100 font-semibold py-5 px-6 rounded-xl shadow-md flex flex-col items-start transition duration-300 transform hover:ring-2 hover:ring-indigo-500">
+          <span class="text-lg">💬 Support Client</span>
+          <span class="text-sm text-gray-300 font-medium mt-1">Besoin d'aide ou d'un conseil ?</span>
+        </button>
+
+      </div>
+
+      <!-- Pour l’instant, dernière activité reste statique -->
+      <!-- <h2 class="text-xl font-bold text-gray-200 pt-4 border-t border-gray-700/70">Dernière activité</h2>
+      <ul class="space-y-3">
+        <li class="p-4 bg-gray-700/50 rounded-lg flex justify-between items-center text-gray-300">
+          <span>Commande #1203 confirmée.</span>
+          <span class="text-xs text-teal-400">il y a 2 heures</span>
+        </li>
+        <li class="p-4 bg-gray-700/50 rounded-lg flex justify-between items-center text-gray-300">
+          <span>Paiement en attente pour 3 articles.</span>
+          <span class="text-xs text-yellow-400">Hier</span>
+        </li>
+      </ul> -->
+
+    </ng-container>
+
+  </div>
+</div>

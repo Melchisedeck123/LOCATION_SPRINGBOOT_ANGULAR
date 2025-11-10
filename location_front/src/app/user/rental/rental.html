@@ -1,0 +1,106 @@
+<div class="bg-gray-900 min-h-screen p-4 font-sans">
+  <div class="max-w-5xl mx-auto">
+
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white">
+          Mes locations
+        </h1>
+        <p class="mt-1 text-gray-400 text-sm">
+          Historique et statut de vos demandes de location.
+        </p>
+      </div>
+      <button
+        type="button"
+        (click)="goBack()"
+        class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm text-gray-200 hover:bg-gray-700">
+        ⟵ Retour
+      </button>
+    </header>
+
+    <!-- État de chargement -->
+    <div *ngIf="loading" class="mb-4 text-sm text-gray-400">
+      Chargement de vos locations...
+    </div>
+
+    <!-- Erreur -->
+    <div
+      *ngIf="error"
+      class="mb-4 rounded-lg bg-red-900/40 border border-red-700 px-4 py-3 text-red-200 text-sm">
+      {{ error }}
+      <button
+        type="button"
+        (click)="loadRentals()"
+        class="ml-3 inline-flex items-center text-xs font-semibold underline underline-offset-2">
+        Réessayer
+      </button>
+    </div>
+
+    <!-- Aucune location (uniquement après chargement, pas au tout début) -->
+    <div
+      *ngIf="!loading && !error && rentals && rentals.length === 0"
+      class="mt-6 text-sm text-gray-400">
+      Vous n'avez encore aucune location enregistrée.
+    </div>
+
+    <!-- Liste des locations -->
+    <div class="space-y-4" *ngIf="!loading && rentals && rentals.length > 0">
+      <div
+        *ngFor="let rental of rentals; trackBy: trackByRentalId"
+        class="bg-gray-800 border border-gray-700 rounded-xl p-4 shadow-md">
+
+        <div class="flex flex-wrap justify-between gap-2">
+          <div>
+            <p class="text-xs text-gray-400">Location n°</p>
+            <p class="text-sm font-semibold text-gray-100">
+              #{{ rental.id }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs text-gray-400">Période</p>
+            <p class="text-sm text-gray-100">
+              {{ rental.startDate | date:'dd/MM/yyyy' }} → {{ rental.endDate | date:'dd/MM/yyyy' }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs text-gray-400">Total</p>
+            <p class="text-sm font-semibold text-teal-400">
+              {{ rental.total | number:'1.0-0' }} Ar
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs text-gray-400">Statut</p>
+            <span
+              class="inline-flex px-2 py-1 rounded-full text-xs font-semibold"
+              [ngClass]="getStatusClasses(rental.status)">
+              {{ rental.status }}
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 border-t border-gray-700 pt-3">
+          <p class="text-xs text-gray-400 mb-2">Détails des matériels :</p>
+
+          <ul class="space-y-1 text-sm text-gray-200"
+              *ngIf="rental.items && rental.items.length > 0; else noItems">
+            <li *ngFor="let item of rental.items">
+              • {{ item.equipmentName }}
+              — {{ item.quantity }} × {{ item.unitPricePerDay | number:'1.0-0' }} Ar/jour
+              ({{ item.startDate | date:'dd/MM' }} → {{ item.endDate | date:'dd/MM' }})
+            </li>
+          </ul>
+
+          <ng-template #noItems>
+            <p class="text-xs text-gray-500">
+              Aucun détail de matériel disponible pour cette location.
+            </p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,152 @@
+<!-- src/app/admin/rentals-admin/rentals-admin.html -->
+<div class="bg-gray-900 min-h-screen p-4 font-sans">
+  <div class="max-w-6xl mx-auto">
+
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-extrabold text-white">Locations (admin)</h1>
+        <p class="mt-1 text-gray-400 text-sm">
+          Visualisez toutes les locations et modifiez leur statut.
+        </p>
+      </div>
+      <button
+        (click)="retour()"
+        class=" cursor-pointer px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm text-gray-200 hover:bg-gray-700">
+        ⟵ Retour
+      </button>
+    </header>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="mb-4 text-sm text-gray-400">
+      Chargement des locations...
+    </div>
+
+    <!-- Erreur -->
+    <div *ngIf="error" class="mb-4 text-sm text-red-400">
+      {{ error }}
+    </div>
+
+    <!-- Tableau -->
+    <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden" *ngIf="!loading && rentals.length > 0">
+      <table class="min-w-full text-sm text-gray-200">
+        <thead class="bg-gray-900 text-xs uppercase text-gray-400">
+          <tr>
+            <th class="px-3 py-2 text-left">ID</th>
+            <th class="px-3 py-2 text-left">Utilisateur</th>
+            <th class="px-3 py-2 text-left">Période</th>
+            <th class="px-3 py-2 text-left">Articles</th>
+            <th class="px-3 py-2 text-right">Total</th>
+            <th class="px-3 py-2 text-center">Statut</th>
+            <th class="px-3 py-2 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let rental of rentals"
+            class="border-t border-gray-700 align-top"
+          >
+            <!-- ID -->
+            <td class="px-3 py-2">
+              {{ rental.id }}
+            </td>
+
+            <!-- Utilisateur + infos -->
+            <td class="px-3 py-2">
+              <div class="text-sm text-gray-200">
+                ID user: {{ rental.userId }}
+              </div>
+              <div class="text-xs text-gray-400">
+                {{ rental.totalQuantity }} article(s)
+              </div>
+              <div class="text-xs text-gray-500">
+                Créée le :
+                {{ rental.createdAt | date:'dd/MM/yyyy HH:mm' }}
+              </div>
+            </td>
+
+            <!-- Période -->
+            <td class="px-3 py-2 text-gray-300">
+              <div>
+                {{ rental.startDate | date:'dd/MM/yyyy' }}
+                →
+                {{ rental.endDate | date:'dd/MM/yyyy' }}
+              </div>
+            </td>
+
+            <!-- Articles (items) -->
+            <td class="px-3 py-2">
+              <ul class="space-y-1">
+                <li *ngFor="let item of rental.items" class="text-xs text-gray-200">
+                  <!-- quantité + name -->
+                  <div>
+                    {{ item.quantity }} × {{ item.equipment.name }}
+                  </div>
+                  <!-- unitPricePerDay -->
+                  <div class="text-[11px] text-gray-400">
+                    {{ item.unitPricePerDay | currency:'MGA':'symbol':'1.0-0' }} / jour
+                  </div>
+                </li>
+              </ul>
+            </td>
+
+            <!-- Total location -->
+            <td class="px-3 py-2 text-right">
+              {{ rental.total | currency:'MGA':'symbol':'1.0-0' }}
+            </td>
+
+            <!-- Statut -->
+            <td class="px-3 py-2 text-center">
+              <span
+                class="inline-flex px-2 py-1 rounded-full text-xs font-semibold"
+                [ngClass]="getStatusBadgeClass(rental.status)"
+              >
+                {{ rental.status }}
+              </span>
+            </td>
+
+            <!-- Actions -->
+            <td class="px-3 py-2 text-right space-x-1">
+              <button
+                class="px-2 py-1 text-xs rounded bg-yellow-800 hover:bg-yellow-700 disabled:opacity-40"
+                (click)="changeStatus(rental, 'EN_ATTENTE')"
+                [disabled]="rental.status === 'EN_ATTENTE'"
+              >
+                En attente
+              </button>
+
+              <button
+                class="px-2 py-1 text-xs rounded bg-teal-700 hover:bg-teal-600 disabled:opacity-40"
+                (click)="changeStatus(rental, 'CONFIRMEE')"
+                [disabled]="rental.status === 'CONFIRMEE'"
+              >
+                Confirmer
+              </button>
+
+              <button
+                class="px-2 py-1 text-xs rounded bg-gray-700 hover:bg-gray-600 disabled:opacity-40"
+                (click)="changeStatus(rental, 'TERMINEE')"
+                [disabled]="rental.status === 'TERMINEE'"
+              >
+                Terminée
+              </button>
+
+              <button
+                class="px-2 py-1 text-xs rounded bg-red-700 hover:bg-red-600 disabled:opacity-40"
+                (click)="changeStatus(rental, 'ANNULEE')"
+                [disabled]="rental.status === 'ANNULEE'"
+              >
+                Annuler
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Aucun résultat -->
+    <div *ngIf="!loading && rentals.length === 0" class="text-sm text-gray-400">
+      Aucune location trouvée.
+    </div>
+
+  </div>
+</div>

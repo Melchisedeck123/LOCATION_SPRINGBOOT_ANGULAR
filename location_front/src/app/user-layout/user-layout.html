@@ -1,0 +1,13 @@
+<app-navbar-user class="fixed top-0 left-0 right-0 z-20" />
+
+<main class="mt-16 relative min-h-[calc(100vh-4rem)]" 
+      style="background-image: url('/line_array.webp'); background-size: cover; background-position: center; background-attachment: fixed;">
+  
+  <div class="absolute inset-0 bg-black opacity-70 z-0"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+    <router-outlet></router-outlet>
+  </div>
+  
+  <app-footer class="relative z-10" /> 
+</main>

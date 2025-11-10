@@ -1,0 +1,99 @@
+<div class="bg-gray-900 flex items-center justify-center min-h-screen p-4 font-sans">
+  <div class="w-full max-w-md">
+    <div class="bg-gray-800 shadow-2xl rounded-xl p-10 space-y-8 border border-gray-700/50">
+
+      <div class="text-center">
+        <h1 class="text-3xl font-extrabold text-white tracking-tight leading-tight break-words">
+          MelchisedeckSono<span class="text-teal-400">.rental</span>
+        </h1>
+        <p class="mt-3 text-lg text-gray-400">Connectez-vous pour gérer vos locations</p>
+      </div>
+
+      <!-- Message d'erreur global -->
+      <div *ngIf="error" class="p-3 rounded-md bg-red-900/30 border border-red-700 text-red-300 text-sm">
+        {{ error }}
+      </div>
+
+      <form class="space-y-6" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <!-- Username / Email -->
+        <div>
+          <label for="username_email" class="block text-sm font-semibold text-gray-300">
+            Nom d'utilisateur ou Email
+          </label>
+          <div class="mt-2">
+            <input
+              id="username_email"
+              type="text"
+              autocomplete="email"
+              formControlName="usernameOrEmail"
+              class="appearance-none block w-full px-4 py-3 border border-gray-700 rounded-lg shadow-sm placeholder-gray-500 focus:outline-none focus:ring-teal-500 focus:border-teal-500 bg-gray-700 text-white transition duration-200 sm:text-base"
+              placeholder="votre.email@exemple.com"
+            >
+          </div>
+          <div
+            *ngIf="form.controls.usernameOrEmail.touched && form.controls.usernameOrEmail.invalid"
+            class="mt-1 text-xs text-red-300">
+            Ce champ est requis.
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-sm font-semibold text-gray-300">
+            Mot de passe
+          </label>
+          <div class="mt-2">
+            <input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              formControlName="password"
+              class="appearance-none block w-full px-4 py-3 border border-gray-700 rounded-lg shadow-sm placeholder-gray-500 focus:outline-none focus:ring-teal-500 focus:border-teal-500 bg-gray-700 text-white transition duration-200 sm:text-base"
+              placeholder="••••••••"
+            >
+          </div>
+          <div
+            *ngIf="form.controls.password.touched && form.controls.password.invalid"
+            class="mt-1 text-xs text-red-300">
+            Ce champ est requis.
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div></div>
+          <div class="text-sm">
+            <a href="#" class="font-medium text-teal-400 hover:text-teal-300 transition duration-200">
+              Mot de passe oublié?
+            </a>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div>
+          <button
+            type="submit"
+            [disabled]="loading || form.invalid"
+            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-base font-bold text-white bg-teal-600 hover:bg-teal-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-teal-500 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <span *ngIf="!loading">Accéder à mon compte</span>
+            <span *ngIf="loading" class="inline-flex items-center gap-2">
+              <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"></circle>
+                <path class="opacity-75" d="M4 12a8 8 0 018-8v4" stroke="currentColor"></path>
+              </svg>
+              Connexion...
+            </span>
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center text-sm text-gray-400 mt-6">
+        Pas encore de compte?
+        <a (click)="register()" class="cursor-pointer font-bold text-teal-400 hover:text-teal-300 transition duration-200">
+          S'inscrire maintenant
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
